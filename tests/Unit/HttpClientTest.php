@@ -34,4 +34,28 @@ final class HttpClientTest extends AdmidioTestCase
 
         $this->assertSame('The target could not be reached.', $error->getMessage());
     }
+
+    public function testABadGatewayExplainsThatTheServiceBehindTheProxyIsDown(): void
+    {
+        $error = HttpClient::serverError(502, array());
+
+        $this->assertSame(ConnectorError::RETRY, $error->kind);
+        $this->assertSame('HTTP 502: a proxy or gateway in front of the target got no valid answer from it. The target service is probably down or not reachable from the proxy.', $error->getMessage());
+    }
+
+    public function testAnUnavailableServiceKeepsItsDetailAndRetryAfter(): void
+    {
+        $error = HttpClient::serverError(503, array('retry-after' => '120'), ': down for maintenance');
+
+        $this->assertSame('HTTP 503: the target service is temporarily unavailable, for example because of maintenance or overload: down for maintenance', $error->getMessage());
+        $this->assertSame(120, $error->retryAfter);
+    }
+
+    public function testRaiseForStatusExplainsServerErrors(): void
+    {
+        $this->expectException(ConnectorError::class);
+        $this->expectExceptionMessage('HTTP 500: the target reported an internal error.');
+
+        HttpClient::raiseForStatus(500, array());
+    }
 }

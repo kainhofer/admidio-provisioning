@@ -76,7 +76,7 @@ class ScimClient
             throw ConnectorError::retry('HTTP 429: the target asks to slow down.', HttpClient::retryAfter($headers));
         }
         if ($status >= 500) {
-            throw ConnectorError::retry('HTTP ' . $status . self::detail($decoded));
+            throw HttpClient::serverError($status, $headers, self::detail($decoded));
         }
         if ($status === 401 || $status === 403) {
             throw ConnectorError::target('HTTP ' . $status . ': the target refused the credentials.' . self::detail($decoded));

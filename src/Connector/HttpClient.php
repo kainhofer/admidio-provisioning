@@ -59,7 +59,7 @@ class HttpClient
             throw ConnectorError::retry('HTTP 429: the target asks to slow down.', self::retryAfter($headers));
         }
         if ($status >= 500) {
-            throw ConnectorError::retry('HTTP ' . $status . $suffix);
+            throw self::serverError($status, $headers, $suffix);
         }
         if ($status === 401 || $status === 403) {
             throw ConnectorError::target('HTTP ' . $status . ': the target refused the credentials' . $suffix);
@@ -67,6 +67,25 @@ class HttpClient
         if ($status >= 300 && $status < 400) {
             throw ConnectorError::target('HTTP ' . $status . ': redirects are not followed. Check the base URL.');
         }
+    }
+
+    /**
+     * The temporary error of a server error response, with an explanation of the status. A 502 or 504
+     * usually comes from a reverse proxy whose backend is down, and its body is an HTML page without
+     * any detail, so the status alone must tell the administrator what is wrong.
+     *
+     * @param array<string,string> $headers
+     * @param string $suffix Detail of the target, already formatted as message suffix (": ...") or empty.
+     */
+    public static function serverError(int $status, array $headers, string $suffix = ''): ConnectorError
+    {
+        $explanation = match ($status) {
+            502 => 'a proxy or gateway in front of the target got no valid answer from it. The target service is probably down or not reachable from the proxy',
+            503 => 'the target service is temporarily unavailable, for example because of maintenance or overload',
+            504 => 'a proxy or gateway in front of the target got no answer from it in time. The target service is probably down or overloaded',
+            default => 'the target reported an internal error'
+        };
+        return ConnectorError::retry('HTTP ' . $status . ': ' . $explanation . ($suffix === '' ? '.' : $suffix), self::retryAfter($headers));
     }
 
     /**
