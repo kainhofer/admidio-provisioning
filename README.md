@@ -7,9 +7,11 @@ connectors:
 * **SCIM 2.0**, the standard protocol for user provisioning;
 * **Nextcloud**, through its OCS provisioning API: users, their profile data, enabled state and groups;
 * **Mailman 3**, through its REST API: groups are mailing lists, their members are subscribed by email
-  address.
+  address;
+* **Microsoft Graph**, for Microsoft Entra ID (Microsoft 365): users, their profile data, sign-in
+  state and security or Microsoft 365 groups.
 
-Further connectors (for example Microsoft Graph) can be added by other plugins.
+Further connectors can be added by other plugins.
 
 ## Installation
 
@@ -88,6 +90,17 @@ attention, and offers *Synchronize now*, *Verify now*, *Test connection* and *Re
   domain of the target. Lists are created and deleted only if the target allows it; otherwise a
   removed group only loses the subscriptions Admidio made. A changed email address moves the
   subscription.
+* **Microsoft Graph**: register an app in Microsoft Entra ID with the application permissions
+  `User.ReadWrite.All` and `Group.ReadWrite.All` (administrator consent) and a client secret; enter
+  tenant ID, client ID and secret. The account name is the user principal name; a name without `@`
+  gets the configured domain, which must be verified in the tenant. New users get a random password
+  that they have to change, so they need the self-service password reset, or a federated domain (for
+  example with Admidio as identity provider). An account is found by its user principal name, or —
+  if an `extensionAttribute` number is configured — by the Admidio user ID stored there (cloud-only
+  users only). Groups carry the Admidio group ID in their `uniqueName`, so a renamed group keeps its
+  identity. Deactivation blocks the sign-in; deleted users and Microsoft 365 groups stay in the
+  tenant's recycle bin for 30 days. Licenses are not assigned; use group-based licensing on a
+  provisioned group, which needs the usage location of the users.
 
 For SCIM services that deviate from the standard, a target can send complete resources (PUT instead
 of PATCH), work without groups, delete accounts instead of deactivating them, and send the OAuth client

@@ -19,6 +19,7 @@ use Admidio\Infrastructure\Plugins\Plugin;
 use Admidio\Infrastructure\Plugins\PluginRegistry;
 use Admidio\Infrastructure\Utils\SecurityUtils;
 use AdmidioPlugin\Provisioning\Connector\Connectors;
+use AdmidioPlugin\Provisioning\Connector\Graph\GraphConnector;
 use AdmidioPlugin\Provisioning\Connector\Mailman\MailmanConnector;
 use AdmidioPlugin\Provisioning\Connector\Nextcloud\NextcloudConnector;
 use AdmidioPlugin\Provisioning\Connector\Scim\ScimConnector;
@@ -39,6 +40,7 @@ Hooks::addFilter(Connectors::HOOK, static function (array $connectors): array {
     $connectors['scim'] = ScimConnector::class;
     $connectors['nextcloud'] = NextcloudConnector::class;
     $connectors['mailman'] = MailmanConnector::class;
+    $connectors['msgraph'] = GraphConnector::class;
     return $connectors;
 }, 10, 1, 'provisioning-connectors');
 
