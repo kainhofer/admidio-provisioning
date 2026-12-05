@@ -511,6 +511,19 @@ class Planner
     }
 
     /**
+     * A name or value as the target system gets it: translated if it is a translation ID, and as
+     * plain text. Admidio's translations are HTML ("Association&rsquo;s board"), which the target
+     * would store with the entity spelled out. A catch-all group whose stored name still has the
+     * entity is renamed on the target by the next run, since its key is the role and not the name.
+     *
+     * @param string $text The stored name or value, or a translation ID.
+     */
+    private static function plainText(string $text): string
+    {
+        return html_entity_decode(Language::translateIfTranslationStrId($text), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
+
+    /**
      * Whether the connector of the target takes catch-all groups. On Mailman a role name would have
      * to be a list address, so a catch-all option that is still stored, or that the linked SSO
      * client sets, is not followed there.
@@ -659,7 +672,7 @@ class Planner
                 $params
             ) as $row) {
                 $this->fieldDefinitions[$byId[(int) $row['ufo_usf_id']]]['options'][(int) $row['ufo_id']]
-                    = Language::translateIfTranslationStrId((string) $row['ufo_value']);
+                    = self::plainText((string) $row['ufo_value']);
             }
         }
 
@@ -756,7 +769,7 @@ class Planner
             $roleId = (int) $role['rol_id'];
             if (!isset($mapped[$roleId])) {
                 $groups[(string) $roleId] = array(
-                    'name' => Language::translateIfTranslationStrId((string) $role['rol_name']),
+                    'name' => self::plainText((string) $role['rol_name']),
                     'roles' => array($roleId)
                 );
             }

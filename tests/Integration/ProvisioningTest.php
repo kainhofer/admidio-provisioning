@@ -251,6 +251,34 @@ final class ProvisioningTest extends ProvisioningDatabaseTestCase
     }
 
     /**
+     * Finding 151: a translated role name reaches the target as plain text, and a group that was
+     * stored with the HTML entity is renamed, not created again.
+     */
+    public function testATranslatedRoleNameReachesTheTargetAsPlainText(): void
+    {
+        global $gCurrentOrgId;
+
+        $board = $this->fixture->createAndSaveRole('INS_BOARD', (int) $gCurrentOrgId);
+        $this->member('board', DATE_NOW, DATE_MAX, $board);
+        $target = $this->createTarget(array($board['rol_id']), true);
+
+        $this->sync($target);
+
+        $this->assertNotNull(MemoryConnector::groupByName("Association\u{2019}s board"), 'The group is named without the entity.');
+        $groups = count(MemoryConnector::$groups);
+
+        // as an earlier version stored it
+        $this->getDatabase()->queryPrepared(
+            'UPDATE ' . ProvisioningTables::groups() . ' SET pvg_name = ? WHERE pvg_pvt_id = ? AND pvg_key = ?',
+            array('Association&rsquo;s board', $target->getId(), (string) $board['rol_id'])
+        );
+        $this->sync($target);
+
+        $this->assertNotNull(MemoryConnector::groupByName("Association\u{2019}s board"));
+        $this->assertCount($groups, MemoryConnector::$groups, 'The group is renamed, not created again.');
+    }
+
+    /**
      * Finding 159: a connector without catch-all groups (Mailman) gets none, even when the option is
      * still stored on the target.
      */
