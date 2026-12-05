@@ -91,7 +91,7 @@
   <string name="PLG_PROVISIONING_NEXTCLOUD_PASSWORD_CONFIRMATION">Seit Nextcloud 35 reicht ein App-Passwort für Änderungen nicht mehr aus. Nextcloud erwartet standardmäßig eine Bestätigung mit dem echten Passwort. Erlaube die IP des Admidio-Servers in allowed_no_password_confirmation_ranges in der config.php von Nextcloud.</string>
   <string name="PLG_PROVISIONING_NO_ATTENTION">Nichts erfordert Aufmerksamkeit.</string>
   <string name="PLG_PROVISIONING_NO_CRON">(kein Cron-Lauf in den letzten 25 Stunden)</string>
-  <string name="PLG_PROVISIONING_NO_CRON_WARNING">In den letzten 25 Stunden wurde kein Cron-Lauf festgestellt. Ohne Cron werden Beginn und Ende von Mitgliedschaften erst wirksam, wenn jemand Admidio aufruft. Führe „admidio provisioning:sync“ stündlich aus.</string>
+  <string name="PLG_PROVISIONING_NO_CRON_WARNING">In den letzten 25 Stunden wurde kein Cron-Lauf festgestellt. Ohne Cron werden Beginn und Ende von Mitgliedschaften erst wirksam, wenn jemand Admidio aufruft. Führe „#VAR1#“ stündlich aus.</string>
   <string name="PLG_PROVISIONING_NO_GROUPS">Dieses Ziel hat keine Gruppen.</string>
   <string name="PLG_PROVISIONING_NO_TARGETS">Es sind noch keine Ziele konfiguriert.</string>
   <string name="PLG_PROVISIONING_NOTIFY_ADMINS">Administratoren über Probleme benachrichtigen</string>

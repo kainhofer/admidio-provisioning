@@ -2,6 +2,7 @@
 namespace AdmidioPlugin\Provisioning\Presenter;
 
 use Admidio\Changelog\Service\ChangelogService;
+use Admidio\Infrastructure\Cli\CliTaskRegistry;
 use Admidio\Infrastructure\Exception;
 use Admidio\Infrastructure\Language;
 use Admidio\Infrastructure\Utils\SecurityUtils;
@@ -136,7 +137,9 @@ class TargetPresenter extends ProvisioningPresenter
         $this->assignSmartyVariable('intro', $gL10n->get('PLG_PROVISIONING_INTRO'));
         $this->assignSmartyVariable('rows', $rows);
         $this->assignSmartyVariable('messageNoData', $gL10n->get('PLG_PROVISIONING_NO_TARGETS'));
-        $this->assignSmartyVariable('alert', $cronWarning ? $gL10n->get('PLG_PROVISIONING_NO_CRON_WARNING') : '');
+        $this->assignSmartyVariable('alert', $cronWarning
+            ? $gL10n->get('PLG_PROVISIONING_NO_CRON_WARNING', array(SecurityUtils::encodeHTML(self::cronCommand())))
+            : '');
         // a deprovisioned target stays in the list until its deletions are done
         $this->addJavascript('window.provisioningReload = function () { window.location.reload(); };');
         $this->assignSmartyVariable('listId', 'provisioning-targets');
@@ -519,5 +522,19 @@ class TargetPresenter extends ProvisioningPresenter
         global $gDb;
 
         return (int) $gDb->queryPrepared('SELECT COUNT(*) FROM ' . $table . ' WHERE ' . $column . ' = ?', array($targetId))->fetchColumn();
+    }
+
+    /**
+     * The command a crontab should run for this organization: the maintenance jobs where the core
+     * runs registered jobs (the plugin's sync is one of them), otherwise the plugin's own command.
+     */
+    private static function cronCommand(): string
+    {
+        global $gCurrentOrganization;
+
+        if (method_exists(CliTaskRegistry::class, 'registerMaintenanceJob')) {
+            return 'admidio maintenance:run --organization=' . $gCurrentOrganization->getValue('org_shortname');
+        }
+        return 'admidio provisioning:sync';
     }
 }
