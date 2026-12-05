@@ -272,9 +272,16 @@ class TargetPresenter extends ProvisioningPresenter
 
         // account name and attributes
         $sources = self::sourceOptions($gProfileFields);
+        $defaultSource = $class::getDefaultAccountNameSource();
+        $defaultLabel = $defaultSource;
+        foreach ($sources as $source) {
+            if ($source[0] === $defaultSource) {
+                $defaultLabel = $source[1];
+            }
+        }
         $form->addSelectBox('pvt_account_name_source', $gL10n->get('PLG_PROVISIONING_ACCOUNT_NAME'), $sources, array(
             'defaultValue' => (string) $target->getValue('pvt_account_name_source', 'database'),
-            'firstEntry' => $gL10n->get('PLG_PROVISIONING_ACCOUNT_NAME_DEFAULT'),
+            'firstEntry' => $gL10n->get('PLG_PROVISIONING_ACCOUNT_NAME_DEFAULT', array($defaultLabel)),
             'helpTextId' => 'PLG_PROVISIONING_ACCOUNT_NAME_DESC'
         ));
 
@@ -297,7 +304,7 @@ class TargetPresenter extends ProvisioningPresenter
         // attributes the connector does not offer by name: the remaining ones, then empty rows
         $custom = array_slice($mapping, 0, TargetService::CUSTOM_MAPPING_ROWS, true);
         $customRows = array();
-        for ($row = 1; $row <= TargetService::CUSTOM_MAPPING_ROWS; ++$row) {
+        for ($row = 1; $class::acceptsCustomAttributes() && $row <= TargetService::CUSTOM_MAPPING_ROWS; ++$row) {
             $path = (string) (array_keys($custom)[$row - 1] ?? '');
             $form->addInput('map_custom_path_' . $row, $gL10n->get('PLG_PROVISIONING_CUSTOM_ATTRIBUTE', array((string) $row)), $path,
                 array('maxLength' => 255, 'helpTextId' => $row === 1 ? 'PLG_PROVISIONING_CUSTOM_ATTRIBUTE_DESC' : ''));
@@ -307,8 +314,10 @@ class TargetPresenter extends ProvisioningPresenter
         }
 
         // groups and schedule
-        $form->addCheckbox('pvt_group_catchall', $gL10n->get('PLG_PROVISIONING_GROUP_CATCHALL'),
-            (bool) $target->getValue('pvt_group_catchall'), array('helpTextId' => 'PLG_PROVISIONING_GROUP_CATCHALL_DESC'));
+        if ($class::supportsGroupCatchAll()) {
+            $form->addCheckbox('pvt_group_catchall', $gL10n->get('PLG_PROVISIONING_GROUP_CATCHALL'),
+                (bool) $target->getValue('pvt_group_catchall'), array('helpTextId' => 'PLG_PROVISIONING_GROUP_CATCHALL_DESC'));
+        }
         $intervals = array();
         foreach (TargetService::verifyIntervals() as $interval) {
             $intervals[$interval] = self::intervalLabel($interval);

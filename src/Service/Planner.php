@@ -208,7 +208,8 @@ class Planner
         $this->syncSource(Group::SOURCE_SSO, $ssoGroups, $existing[Group::SOURCE_SSO] ?? array());
 
         // catch-all groups: one per role that no other group maps
-        $catchAll = $client !== null ? $client->getRoleMappingCatchall() : (bool) $this->target->getValue('pvt_group_catchall');
+        $catchAll = $this->catchAllSupported()
+            && ($client !== null ? $client->getRoleMappingCatchall() : (bool) $this->target->getValue('pvt_group_catchall'));
         $catchAllGroups = array();
         if ($catchAll) {
             $catchAllGroups = $this->catchAllGroups(
@@ -507,6 +508,20 @@ class Planner
     public function accountNameSource(): string
     {
         return $this->accountNameSource ??= $this->resolveAccountNameSource();
+    }
+
+    /**
+     * Whether the connector of the target takes catch-all groups. On Mailman a role name would have
+     * to be a list address, so a catch-all option that is still stored, or that the linked SSO
+     * client sets, is not followed there.
+     */
+    private function catchAllSupported(): bool
+    {
+        try {
+            return Connectors::getClass((string) $this->target->getValue('pvt_connector', 'database'))::supportsGroupCatchAll();
+        } catch (\InvalidArgumentException) {
+            return true;
+        }
     }
 
     private function resolveAccountNameSource(): string

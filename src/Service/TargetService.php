@@ -101,7 +101,8 @@ class TargetService
         $target->setValue('pvt_account_name_source', in_array($nameSource, $sources, true) ? $nameSource : '');
         $target->setAttributeMapping($this->attributeMapping($target, $values, $sources));
 
-        $target->setValue('pvt_group_catchall', !empty($values['pvt_group_catchall']));
+        $target->setValue('pvt_group_catchall', !empty($values['pvt_group_catchall'])
+            && Connectors::getClass((string) $target->getValue('pvt_connector', 'database'))::supportsGroupCatchAll());
         $interval = (int) ($values['pvt_verify_interval'] ?? 0);
         $target->setValue('pvt_verify_interval', in_array($interval, self::verifyIntervals(), true) ? $interval : 0);
 
@@ -260,6 +261,9 @@ class TargetService
         $name = trim((string) ($values['pvg_name'] ?? ''));
         if ($name === '') {
             throw new Exception('SYS_FIELD_EMPTY', array('SYS_NAME'));
+        }
+        if (!Connectors::getClass((string) $target->getValue('pvt_connector', 'database'))::isValidGroupName($name)) {
+            throw new Exception('PLG_PROVISIONING_GROUP_NAME_INVALID', array($name));
         }
 
         $members = $this->validRoleIds((array) ($values['pvg_member_roles'] ?? array()));
@@ -474,7 +478,7 @@ class TargetService
             }
         }
 
-        for ($row = 1; $row <= self::CUSTOM_MAPPING_ROWS; ++$row) {
+        for ($row = 1; $class::acceptsCustomAttributes() && $row <= self::CUSTOM_MAPPING_ROWS; ++$row) {
             $path = trim((string) ($values['map_custom_path_' . $row] ?? ''));
             $source = (string) ($values['map_custom_source_' . $row] ?? '');
             if ($path !== '' && in_array($source, $sources, true) && preg_match('/^[A-Za-z0-9:._-]+$/', $path)) {

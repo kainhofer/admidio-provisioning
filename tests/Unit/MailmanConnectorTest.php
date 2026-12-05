@@ -114,4 +114,18 @@ final class MailmanConnectorTest extends AdmidioTestCase
         $this->expectException(ConnectorError::class);
         $this->connector(array('mail_host' => ''))->findGroup(new GroupState('g', 'board'));
     }
+
+    /**
+     * Finding 159: a Mailman group is a list address or its local part, and a role name is neither.
+     */
+    public function testAGroupNameMustBeAListAddressOrItsLocalPart(): void
+    {
+        $this->assertTrue(MailmanConnector::isValidGroupName('board'));
+        $this->assertTrue(MailmanConnector::isValidGroupName('youth-team.2026'));
+        $this->assertTrue(MailmanConnector::isValidGroupName('board@lists.example.org'));
+        $this->assertFalse(MailmanConnector::isValidGroupName('1. youth team'));
+        $this->assertFalse(MailmanConnector::isValidGroupName('board@'));
+        $this->assertFalse(MailmanConnector::supportsGroupCatchAll());
+        $this->assertFalse(MailmanConnector::acceptsCustomAttributes());
+    }
 }

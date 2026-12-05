@@ -7,6 +7,7 @@ use Admidio\Tests\Integration\Sso\SsoClientFixture;
 use Admidio\Tests\Support\AdministratorTestCase;
 use Admidio\Tests\Support\AdmidioTestFixture;
 use AdmidioPlugin\Provisioning\Connector\Connectors;
+use AdmidioPlugin\Provisioning\Connector\Mailman\MailmanConnector;
 use AdmidioPlugin\Provisioning\Connector\Scim\ScimConnector;
 use AdmidioPlugin\Provisioning\Entity\Group;
 use AdmidioPlugin\Provisioning\Entity\Target;
@@ -56,6 +57,7 @@ abstract class ProvisioningDatabaseTestCase extends AdministratorTestCase
         Hooks::addFilter(Connectors::HOOK, static function (array $connectors): array {
             $connectors['memory'] = MemoryConnector::class;
             $connectors['scim'] = ScimConnector::class;
+            $connectors['mailman'] = MailmanConnector::class;
             return $connectors;
         }, 10, 1, 'provisioning-test-connectors');
         // the plugin is not enabled in the test installation; administrators may administer it here

@@ -2,8 +2,8 @@
 <resources>
   <string name="PLG_PROVISIONING_ACCOUNT">Konto</string>
   <string name="PLG_PROVISIONING_ACCOUNT_NAME">Kontoname</string>
-  <string name="PLG_PROVISIONING_ACCOUNT_NAME_DEFAULT">Standard (Benutzerkennung des SSO-Clients, sonst Benutzername)</string>
-  <string name="PLG_PROVISIONING_ACCOUNT_NAME_DESC">Das Admidio-Feld, das auf dem Zielsystem zum Kontonamen wird (SCIM userName). Bei einem mit einem SSO-Client verknüpften Ziel sollte es die Benutzerkennung dieses Clients sein, damit der Name in der SAML-Assertion bzw. im OIDC-Token zum Konto passt. Benutzer ohne Wert werden nicht übertragen.</string>
+  <string name="PLG_PROVISIONING_ACCOUNT_NAME_DEFAULT">Standard (Benutzerkennung des SSO-Clients, sonst #VAR1#)</string>
+  <string name="PLG_PROVISIONING_ACCOUNT_NAME_DESC">Das Admidio-Feld, das auf dem Zielsystem zum Kontonamen wird: der Benutzername, bei einer Mailingliste die Adresse des Abonnenten. Bei einem mit einem SSO-Client verknüpften Ziel sollte es die Benutzerkennung dieses Clients sein, damit der Name in der SAML-Assertion bzw. im OIDC-Token zum Konto passt. Benutzer ohne Wert werden nicht übertragen.</string>
   <string name="PLG_PROVISIONING_ACCOUNTS">Konten</string>
   <string name="PLG_PROVISIONING_ALLOW_PRIVATE_NETWORK">Ziele in privaten Netzwerken erlauben</string>
   <string name="PLG_PROVISIONING_ALLOW_PRIVATE_NETWORK_DESC">Erlaubt Zielsysteme mit privaten oder reservierten IP-Adressen und unverschlüsseltes HTTP. Schalte das nur ein, wenn das Zielsystem in deinem eigenen Netzwerk steht.</string>
@@ -54,7 +54,8 @@
   <string name="PLG_PROVISIONING_GROUP_LEADER_ROLES_DESC">Die Leiter dieser Rollen werden Mitglieder der Gruppe.</string>
   <string name="PLG_PROVISIONING_GROUP_MEMBER_ROLES">Mitglieder dieser Rollen</string>
   <string name="PLG_PROVISIONING_GROUP_MEMBER_ROLES_DESC">Die aktuellen Mitglieder dieser Rollen werden Mitglieder der Gruppe.</string>
-  <string name="PLG_PROVISIONING_GROUP_NAME_DESC">Der Name der Gruppe auf dem Zielsystem. Er kann später geändert werden, die Gruppe behält ihre Identität.</string>
+  <string name="PLG_PROVISIONING_GROUP_NAME_DESC">Der Name der Gruppe auf dem Zielsystem, bei einer Mailingliste ihre Adresse oder der Teil vor dem @, wenn das Ziel die Maildomain nennt. Er kann später geändert werden, die Gruppe behält ihre Identität.</string>
+  <string name="PLG_PROVISIONING_GROUP_NAME_INVALID">„#VAR1#“ ist auf diesem Zielsystem kein gültiger Gruppenname. Eine Mailingliste braucht ihre Adresse oder den Teil vor dem @ ohne Leerzeichen.</string>
   <string name="PLG_PROVISIONING_GROUP_SOURCE">Herkunft</string>
   <string name="PLG_PROVISIONING_GROUP_SOURCE_CATCHALL">Weitere Rolle</string>
   <string name="PLG_PROVISIONING_GROUP_SOURCE_MANUAL">Konfiguriert</string>

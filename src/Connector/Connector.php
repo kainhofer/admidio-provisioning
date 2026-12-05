@@ -76,6 +76,35 @@ abstract class Connector
     }
 
     /**
+     * Whether attributes beyond getAttributeTargets() can be mapped, by their name on the target
+     * system. A connector that sends nothing else returns false, and the edit form offers no rows
+     * for them.
+     */
+    public static function acceptsCustomAttributes(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Whether "one group for every other role" makes sense on this target: every role becomes a
+     * group named like the role.
+     */
+    public static function supportsGroupCatchAll(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Whether a group of this target may have the given name.
+     *
+     * @param string $name The group name an administrator entered.
+     */
+    public static function isValidGroupName(string $name): bool
+    {
+        return true;
+    }
+
+    /**
      * The mapping a new target starts with, as path => Admidio field (internal name of a profile
      * field, or usr_login_name, usr_uuid, fullname).
      *

@@ -61,7 +61,8 @@ target has
   is **linked to an SSO client** — everybody who may sign in to that client;
 * the **account name** (SCIM `userName`) and the **attributes** taken from profile fields;
 * **groups**: configured on the target (members or leaders of roles), taken from the role mapping of
-  the linked SSO client, and optionally one group for every other role;
+  the linked SSO client, and optionally one group for every other role (not on Mailman, where a group
+  is a list address);
 * a **verification** schedule that compares the target system with Admidio.
 
 The status page of a target shows its queue, the last runs and every account or group that needs

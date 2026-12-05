@@ -89,6 +89,14 @@ class NextcloudConnector extends Connector
         return array('email' => 'EMAIL', 'displayname' => 'fullname');
     }
 
+    /**
+     * Nextcloud takes the fields of EDITABLE_KEYS only, and every one of them is offered by name.
+     */
+    public static function acceptsCustomAttributes(): bool
+    {
+        return false;
+    }
+
     public function getCapabilities(): array
     {
         return array(

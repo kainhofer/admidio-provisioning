@@ -63,6 +63,35 @@ class MailmanConnector extends Connector
         return 'EMAIL';
     }
 
+    /**
+     * A mailing list has subscribers and no attributes.
+     */
+    public static function acceptsCustomAttributes(): bool
+    {
+        return false;
+    }
+
+    /**
+     * A role name is rarely a valid list address, and the lists of a target are chosen deliberately.
+     */
+    public static function supportsGroupCatchAll(): bool
+    {
+        return false;
+    }
+
+    /**
+     * The address of the list, or the part before the @ when the target names the mail domain.
+     *
+     * @param string $name The group name an administrator entered.
+     */
+    public static function isValidGroupName(string $name): bool
+    {
+        if (str_contains($name, '@')) {
+            return filter_var($name, FILTER_VALIDATE_EMAIL) !== false;
+        }
+        return preg_match('/^[A-Za-z0-9][A-Za-z0-9._+-]*$/', $name) === 1;
+    }
+
     public function getCapabilities(): array
     {
         return array(

@@ -42,7 +42,9 @@
     <div class="card admidio-field-group">
         <div class="card-header">{$l10n->get('PLG_PROVISIONING_GROUPS_AND_SCHEDULE')}</div>
         <div class="card-body">
-            {include 'sys-template-parts/form.checkbox.tpl' data=$elements['pvt_group_catchall']}
+            {if isset($elements['pvt_group_catchall'])}
+                {include 'sys-template-parts/form.checkbox.tpl' data=$elements['pvt_group_catchall']}
+            {/if}
             {include 'sys-template-parts/form.select.tpl' data=$elements['pvt_verify_interval']}
         </div>
     </div>

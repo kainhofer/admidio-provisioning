@@ -3,7 +3,9 @@ namespace AdmidioPlugin\Provisioning\Tests\Integration;
 
 use Admidio\Hooks\ValueObject\EntityChangeSet;
 use Admidio\Hooks\ValueObject\EntityFieldChange;
+use Admidio\Infrastructure\Exception;
 use AdmidioPlugin\Provisioning\Connector\ConnectorError;
+use AdmidioPlugin\Provisioning\Entity\Group;
 use AdmidioPlugin\Provisioning\Entity\Target;
 use AdmidioPlugin\Provisioning\ProvisioningTables;
 use AdmidioPlugin\Provisioning\Service\ChangeCollector;
@@ -246,6 +248,41 @@ final class ProvisioningTest extends ProvisioningDatabaseTestCase
         $target->save();
         $this->sync($target);
         $this->assertNull(MemoryConnector::groupByName($unmapped['rol_name']));
+    }
+
+    /**
+     * Finding 159: a connector without catch-all groups (Mailman) gets none, even when the option is
+     * still stored on the target.
+     */
+    public function testNoCatchAllGroupsWhereTheConnectorTakesNone(): void
+    {
+        [$unmapped] = $this->member('no-catchall');
+        $target = $this->createTarget(array($unmapped['rol_id']), true);
+        MemoryConnector::$catchAll = false;
+
+        $this->sync($target);
+
+        $this->assertNull(MemoryConnector::groupByName($unmapped['rol_name']));
+    }
+
+    /**
+     * Finding 159: a group name the connector cannot use is refused when the group is saved.
+     */
+    public function testAGroupNameTheConnectorRefusesIsNotSaved(): void
+    {
+        [$role] = $this->member('mailman-name');
+        $target = $this->createTarget(array($role['rol_id']), false, null, 'mailman',
+            array('base_url' => 'https://lists.example/3.1', 'username' => 'restadmin', 'mail_host' => 'lists.example.org'));
+
+        try {
+            (new TargetService($this->getDatabase()))->saveGroup($target, new Group($this->getDatabase()), array(
+                'pvg_name' => '1. youth team',
+                'pvg_member_roles' => array($role['rol_id'])
+            ));
+            $this->fail('The group name should have been refused.');
+        } catch (Exception $exception) {
+            $this->assertSame('PLG_PROVISIONING_GROUP_NAME_INVALID', $exception->getTranslationId());
+        }
     }
 
     public function testALinkedSsoClientDefinesUsersGroupsAndAccountNames(): void

@@ -26,6 +26,9 @@ class MemoryConnector extends Connector
     /** @var array<string,bool> Capabilities that differ from the defaults. */
     public static array $capabilities = array();
 
+    /** @var bool What supportsGroupCatchAll() answers. */
+    public static bool $catchAll = true;
+
     private static int $sequence = 0;
 
     public static function reset(): void
@@ -35,6 +38,15 @@ class MemoryConnector extends Connector
         self::$calls = array();
         self::$failNext = null;
         self::$capabilities = array();
+        self::$catchAll = true;
+    }
+
+    /**
+     * Configurable, to stand in for a connector without catch-all groups.
+     */
+    public static function supportsGroupCatchAll(): bool
+    {
+        return self::$catchAll;
     }
 
     public static function getLabel(): string
