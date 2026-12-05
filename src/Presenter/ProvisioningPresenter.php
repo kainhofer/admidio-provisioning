@@ -43,8 +43,14 @@ abstract class ProvisioningPresenter extends PagePresenter
     /**
      * An action of sys-template-parts/list.functions.tpl that asks for confirmation, posts with the
      * CSRF token and hides the row on success.
+     *
+     * @param string $rowHtmlId The HTML id of the table row that is hidden on success.
+     * @param string $url The URL the action posts to.
+     * @param string $message The confirmation question.
+     * @param string $tooltip The label of the action; empty for "Delete".
+     * @param string $icon The Bootstrap icon of the action.
      */
-    protected function deleteAction(string $rowHtmlId, string $url, string $message): array
+    protected function deleteAction(string $rowHtmlId, string $url, string $message, string $tooltip = '', string $icon = 'bi bi-trash'): array
     {
         global $gL10n, $gCurrentSession;
 
@@ -52,8 +58,8 @@ abstract class ProvisioningPresenter extends PagePresenter
             'id' => 'delete',
             'dataHref' => 'callUrlHideElement(\'' . $rowHtmlId . '\', \'' . $url . '\', \'' . $gCurrentSession->getCsrfToken() . '\')',
             'dataMessage' => $message,
-            'icon' => 'bi bi-trash',
-            'tooltip' => $gL10n->get('SYS_DELETE')
+            'icon' => $icon,
+            'tooltip' => $tooltip !== '' ? $tooltip : $gL10n->get('SYS_DELETE')
         );
     }
 

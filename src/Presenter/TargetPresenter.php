@@ -112,7 +112,10 @@ class TargetPresenter extends ProvisioningPresenter
                     $this->deleteAction(
                         $rowId,
                         $this->pageUrl('index.php', array('mode' => 'delete', 'uuid' => $uuid)),
-                        $gL10n->get('PLG_PROVISIONING_DISCONNECT_CONFIRM', array($target->readableName()))
+                        $gL10n->get('PLG_PROVISIONING_DISCONNECT_CONFIRM', array($target->readableName())),
+                        // Nothing is deleted on the target system, unlike what "Deprovision" next to it does.
+                        $gL10n->get('PLG_PROVISIONING_DISCONNECT'),
+                        'bi bi-plug'
                     )
                 )
             );

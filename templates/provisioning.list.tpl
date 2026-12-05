@@ -9,6 +9,8 @@
         <i class="bi bi-info-circle-fill"></i> {$messageNoData}
     </div>
 {else}
+    {* The open menu of the row actions may reach beyond the table; the scrolling wrapper would cut it off. *}
+    <style>.table-responsive:has(.dropdown-menu.show) { overflow: visible; }</style>
     <div class="table-responsive">
         <table class="table table-condensed table-hover" style="max-width: 100%;">
             <thead>
@@ -22,7 +24,7 @@
                 {foreach $rows as $row}
                     <tr id="{$row.id}">
                         {foreach $row.data as $cell}
-                            <td style="word-break: break-word;">{$cell nofilter}</td>
+                            <td>{$cell nofilter}</td>
                         {/foreach}
                         <td class="text-end">
                             {include 'sys-template-parts/list.functions.tpl' listId=$listId data=$row}

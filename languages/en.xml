@@ -43,6 +43,7 @@
   <string name="PLG_PROVISIONING_DEPROVISIONED">The target was deprovisioned and removed.</string>
   <string name="PLG_PROVISIONING_DEPROVISIONING_LOCKED">The target is being deprovisioned and can no longer be changed.</string>
   <string name="PLG_PROVISIONING_DESCRIPTION">Provisions Admidio users and roles as accounts and groups to external systems, for example via SCIM 2.0.</string>
+  <string name="PLG_PROVISIONING_DISCONNECT">Disconnect</string>
   <string name="PLG_PROVISIONING_DISCONNECT_CONFIRM">Disconnect the target &quot;#VAR1#&quot;? Its configuration is deleted in Admidio. The accounts and groups on the target system remain unchanged.</string>
   <string name="PLG_PROVISIONING_ENABLED_DESC">Only enabled targets are synchronized.</string>
   <string name="PLG_PROVISIONING_ERROR">Error</string>

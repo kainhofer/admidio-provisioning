@@ -43,6 +43,7 @@
   <string name="PLG_PROVISIONING_DEPROVISIONED">Das Ziel wurde deprovisioniert und entfernt.</string>
   <string name="PLG_PROVISIONING_DEPROVISIONING_LOCKED">Das Ziel wird deprovisioniert und kann nicht mehr geändert werden.</string>
   <string name="PLG_PROVISIONING_DESCRIPTION">Überträgt Admidio-Benutzer und -Rollen als Konten und Gruppen an externe Systeme, z. B. über SCIM 2.0.</string>
+  <string name="PLG_PROVISIONING_DISCONNECT">Trennen</string>
   <string name="PLG_PROVISIONING_DISCONNECT_CONFIRM">Ziel „#VAR1#“ trennen? Die Konfiguration wird in Admidio gelöscht. Die Konten und Gruppen auf dem Zielsystem bleiben unverändert.</string>
   <string name="PLG_PROVISIONING_ENABLED_DESC">Nur aktivierte Ziele werden synchronisiert.</string>
   <string name="PLG_PROVISIONING_ERROR">Fehler</string>
