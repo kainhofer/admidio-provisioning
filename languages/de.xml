@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
   <string name="PLG_PROVISIONING_ACCOUNT">Konto</string>
+  <string name="PLG_PROVISIONING_ACCOUNTS">Konten</string>
   <string name="PLG_PROVISIONING_ACCOUNT_NAME">Kontoname</string>
   <string name="PLG_PROVISIONING_ACCOUNT_NAME_DEFAULT">Standard (Benutzerkennung des SSO-Clients, sonst #VAR1#)</string>
   <string name="PLG_PROVISIONING_ACCOUNT_NAME_DESC">Das Admidio-Feld, das auf dem Zielsystem zum Kontonamen wird: der Benutzername, bei einer Mailingliste die Adresse des Abonnenten. Bei einem mit einem SSO-Client verknüpften Ziel sollte es die Benutzerkennung dieses Clients sein, damit der Name in der SAML-Assertion bzw. im OIDC-Token zum Konto passt. Benutzer ohne Wert werden nicht übertragen.</string>
-  <string name="PLG_PROVISIONING_ACCOUNTS">Konten</string>
   <string name="PLG_PROVISIONING_ALLOW_PRIVATE_NETWORK">Ziele in privaten Netzwerken erlauben</string>
   <string name="PLG_PROVISIONING_ALLOW_PRIVATE_NETWORK_DESC">Erlaubt Zielsysteme mit privaten oder reservierten IP-Adressen und unverschlüsseltes HTTP. Schalte das nur ein, wenn das Zielsystem in deinem eigenen Netzwerk steht.</string>
   <string name="PLG_PROVISIONING_ATTEMPTS">Versuche</string>
   <string name="PLG_PROVISIONING_ATTENTION">Erfordert Aufmerksamkeit</string>
   <string name="PLG_PROVISIONING_ATTENTION_MAIL_SUBJECT">Provisionierung: Probleme mit dem Ziel „#VAR1#“</string>
   <string name="PLG_PROVISIONING_ATTENTION_MAIL_TEXT">#VAR2# Konten oder Gruppen des Provisionierungsziels „#VAR1#“ konnten nicht synchronisiert werden und erfordern Aufmerksamkeit. Details: #VAR3#</string>
+  <string name="PLG_PROVISIONING_ATTRIBUTES">Attribute</string>
   <string name="PLG_PROVISIONING_ATTR_ADDRESS">Adresse</string>
   <string name="PLG_PROVISIONING_ATTR_BIOGRAPHY">Über mich</string>
   <string name="PLG_PROVISIONING_ATTR_HEADLINE">Überschrift</string>
@@ -19,7 +20,6 @@
   <string name="PLG_PROVISIONING_ATTR_ROLE">Funktion</string>
   <string name="PLG_PROVISIONING_ATTR_TWITTER">X (Twitter)</string>
   <string name="PLG_PROVISIONING_ATTR_WEBSITE">Webseite</string>
-  <string name="PLG_PROVISIONING_ATTRIBUTES">Attribute</string>
   <string name="PLG_PROVISIONING_AUTH_BASIC">HTTP Basic (Benutzername und Passwort)</string>
   <string name="PLG_PROVISIONING_AUTH_BEARER">Bearer-Token</string>
   <string name="PLG_PROVISIONING_AUTH_OAUTH">OAuth 2.0 Client Credentials</string>
@@ -38,16 +38,19 @@
   <string name="PLG_PROVISIONING_CUSTOM_ATTRIBUTE_DESC">Weitere Attribute des Zielsystems, z. B. urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:costCenter.</string>
   <string name="PLG_PROVISIONING_CUSTOM_ATTRIBUTE_SOURCE">Feld für zusätzliches Attribut #VAR1#</string>
   <string name="PLG_PROVISIONING_DEPROVISION">Deprovisionieren</string>
-  <string name="PLG_PROVISIONING_DEPROVISION_CONFIRM">Ziel „#VAR1#“ deprovisionieren? Alle Gruppen und Konten, die Admidio auf dem Zielsystem angelegt hat, werden dort gelöscht, danach wird das Ziel in Admidio entfernt. Das kann nicht rückgängig gemacht werden.</string>
-  <string name="PLG_PROVISIONING_DEPROVISION_STARTED">Die Deprovisionierung hat begonnen. Das Ziel wird entfernt, sobald seine Gruppen und Konten gelöscht sind.</string>
   <string name="PLG_PROVISIONING_DEPROVISIONED">Das Ziel wurde deprovisioniert und entfernt.</string>
   <string name="PLG_PROVISIONING_DEPROVISIONING_LOCKED">Das Ziel wird deprovisioniert und kann nicht mehr geändert werden.</string>
+  <string name="PLG_PROVISIONING_DEPROVISION_CONFIRM">Ziel „#VAR1#“ deprovisionieren? Alle Gruppen und Konten, die Admidio auf dem Zielsystem angelegt hat, werden dort gelöscht, danach wird das Ziel in Admidio entfernt. Das kann nicht rückgängig gemacht werden.</string>
+  <string name="PLG_PROVISIONING_DEPROVISION_STARTED">Die Deprovisionierung hat begonnen. Das Ziel wird entfernt, sobald seine Gruppen und Konten gelöscht sind.</string>
   <string name="PLG_PROVISIONING_DESCRIPTION">Überträgt Admidio-Benutzer und -Rollen als Konten und Gruppen an externe Systeme, z. B. über SCIM 2.0.</string>
   <string name="PLG_PROVISIONING_DISCONNECT">Trennen</string>
   <string name="PLG_PROVISIONING_DISCONNECT_CONFIRM">Ziel „#VAR1#“ trennen? Die Konfiguration wird in Admidio gelöscht. Die Konten und Gruppen auf dem Zielsystem bleiben unverändert.</string>
   <string name="PLG_PROVISIONING_ENABLED_DESC">Nur aktivierte Ziele werden synchronisiert.</string>
   <string name="PLG_PROVISIONING_ERROR">Fehler</string>
   <string name="PLG_PROVISIONING_GROUP">Gruppe</string>
+  <string name="PLG_PROVISIONING_GROUPS">Gruppen</string>
+  <string name="PLG_PROVISIONING_GROUPS_AND_SCHEDULE">Gruppen und Überprüfung</string>
+  <string name="PLG_PROVISIONING_GROUPS_OF">Gruppen von #VAR1#</string>
   <string name="PLG_PROVISIONING_GROUP_CATCHALL">Eine Gruppe für jede weitere Rolle</string>
   <string name="PLG_PROVISIONING_GROUP_CATCHALL_DESC">Jede Rolle der Organisation, die keiner Gruppe ausdrücklich zugeordnet ist, wird eine Gruppe mit dem Rollennamen und den Mitgliedern der Rolle (ohne Leiter), wie die Option „alle weiteren Rollen“ der SSO-Rollenzuordnung. Ein mit einem SSO-Client verknüpftes Ziel folgt der Einstellung des Clients.</string>
   <string name="PLG_PROVISIONING_GROUP_LEADER_ROLES">Leiter dieser Rollen</string>
@@ -63,9 +66,6 @@
   <string name="PLG_PROVISIONING_GROUP_STATE_DELETE">Wird gelöscht</string>
   <string name="PLG_PROVISIONING_GROUP_STATE_NEW">Noch nicht angelegt</string>
   <string name="PLG_PROVISIONING_GROUP_STATE_SYNCED">Angelegt</string>
-  <string name="PLG_PROVISIONING_GROUPS">Gruppen</string>
-  <string name="PLG_PROVISIONING_GROUPS_AND_SCHEDULE">Gruppen und Überprüfung</string>
-  <string name="PLG_PROVISIONING_GROUPS_OF">Gruppen von #VAR1#</string>
   <string name="PLG_PROVISIONING_INTRO">Admidio kann Benutzer, Gruppen und Rollenmitgliedschaften an andere Systeme übertragen: Konten werden angelegt und aktuell gehalten, Berechtigungen entzogen und Mailinglisten abgeglichen. Unterstützt werden der SCIM-2-Standard, die Nextcloud OCS Provisioning API und die Mailman-3-REST-API. Jede Änderung in Admidio wird automatisch an alle konfigurierten Ziele weitergegeben.</string>
   <string name="PLG_PROVISIONING_LAST_CLI_RUN">Letzter Cron-Lauf</string>
   <string name="PLG_PROVISIONING_LAST_RECONCILIATION">Letzter Abgleich</string>
@@ -90,13 +90,13 @@
   <string name="PLG_PROVISIONING_NEXTCLOUD_BASE_URL">Nextcloud-URL</string>
   <string name="PLG_PROVISIONING_NEXTCLOUD_BASE_URL_DESC">Die Adresse des Nextcloud-Servers, z. B. https://cloud.example.org. Neue Benutzer erhalten von Nextcloud eine E-Mail zum Setzen ihres Passworts und brauchen daher eine E-Mail-Adresse.</string>
   <string name="PLG_PROVISIONING_NEXTCLOUD_PASSWORD_CONFIRMATION">Seit Nextcloud 35 reicht ein App-Passwort für Änderungen nicht mehr aus. Nextcloud erwartet standardmäßig eine Bestätigung mit dem echten Passwort. Erlaube die IP des Admidio-Servers in allowed_no_password_confirmation_ranges in der config.php von Nextcloud.</string>
+  <string name="PLG_PROVISIONING_NOTIFY_ADMINS">Administratoren über Probleme benachrichtigen</string>
+  <string name="PLG_PROVISIONING_NOTIFY_ADMINS_DESC">Sendet den Administratoren der Organisation höchstens eine E-Mail pro Ziel und Tag, wenn Konten oder Gruppen Aufmerksamkeit erfordern.</string>
   <string name="PLG_PROVISIONING_NO_ATTENTION">Nichts erfordert Aufmerksamkeit.</string>
   <string name="PLG_PROVISIONING_NO_CRON">(kein Cron-Lauf in den letzten 25 Stunden)</string>
   <string name="PLG_PROVISIONING_NO_CRON_WARNING">In den letzten 25 Stunden wurde kein Cron-Lauf festgestellt. Ohne Cron werden Beginn und Ende von Mitgliedschaften erst wirksam, wenn jemand Admidio aufruft. Führe „#VAR1#“ stündlich aus.</string>
   <string name="PLG_PROVISIONING_NO_GROUPS">Dieses Ziel hat keine Gruppen.</string>
   <string name="PLG_PROVISIONING_NO_TARGETS">Es sind noch keine Ziele konfiguriert.</string>
-  <string name="PLG_PROVISIONING_NOTIFY_ADMINS">Administratoren über Probleme benachrichtigen</string>
-  <string name="PLG_PROVISIONING_NOTIFY_ADMINS_DESC">Sendet den Administratoren der Organisation höchstens eine E-Mail pro Ziel und Tag, wenn Konten oder Gruppen Aufmerksamkeit erfordern.</string>
   <string name="PLG_PROVISIONING_OAUTH_AUTH_METHOD">OAuth-Client-Authentifizierung</string>
   <string name="PLG_PROVISIONING_OAUTH_CLIENT_ID">OAuth-Client-ID</string>
   <string name="PLG_PROVISIONING_OAUTH_CLIENT_SECRET">OAuth-Client-Secret</string>
@@ -154,9 +154,9 @@
   <string name="PLG_PROVISIONING_TARGETS">Provisionierungsziele</string>
   <string name="PLG_PROVISIONING_TEST_CONNECTION">Verbindung testen</string>
   <string name="PLG_PROVISIONING_TEST_SUCCESS">Die Verbindung funktioniert.</string>
+  <string name="PLG_PROVISIONING_USERS">Benutzer</string>
   <string name="PLG_PROVISIONING_USER_ROLES">Nur Mitglieder dieser Rollen</string>
   <string name="PLG_PROVISIONING_USER_ROLES_DESC">Ohne Auswahl wird jedes Mitglied der Organisation übertragen. Mitglieder der Gruppen des Ziels werden immer übertragen.</string>
-  <string name="PLG_PROVISIONING_USERS">Benutzer</string>
   <string name="PLG_PROVISIONING_VERIFY_DAILY">Täglich</string>
   <string name="PLG_PROVISIONING_VERIFY_DAYS">Alle #VAR1# Tage</string>
   <string name="PLG_PROVISIONING_VERIFY_HOURLY">Stündlich</string>

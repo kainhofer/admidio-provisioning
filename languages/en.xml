@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
   <string name="PLG_PROVISIONING_ACCOUNT">Account</string>
+  <string name="PLG_PROVISIONING_ACCOUNTS">Accounts</string>
   <string name="PLG_PROVISIONING_ACCOUNT_NAME">Account name</string>
   <string name="PLG_PROVISIONING_ACCOUNT_NAME_DEFAULT">Default (user identifier of the SSO client, otherwise #VAR1#)</string>
   <string name="PLG_PROVISIONING_ACCOUNT_NAME_DESC">The Admidio field that becomes the account name on the target system: the user name, or on a mailing list the address of the subscriber. For a target linked to an SSO client it should be the user identifier of that client, so that the name in the SAML assertion or OIDC token matches the account. Users without a value are not provisioned.</string>
-  <string name="PLG_PROVISIONING_ACCOUNTS">Accounts</string>
   <string name="PLG_PROVISIONING_ALLOW_PRIVATE_NETWORK">Allow targets in private networks</string>
   <string name="PLG_PROVISIONING_ALLOW_PRIVATE_NETWORK_DESC">Allows target systems with private or reserved IP addresses and plain HTTP. Only switch this on if the target system is in your own network.</string>
   <string name="PLG_PROVISIONING_ATTEMPTS">Attempts</string>
   <string name="PLG_PROVISIONING_ATTENTION">Needs attention</string>
   <string name="PLG_PROVISIONING_ATTENTION_MAIL_SUBJECT">Provisioning: problems with the target &quot;#VAR1#&quot;</string>
   <string name="PLG_PROVISIONING_ATTENTION_MAIL_TEXT">#VAR2# accounts or groups of the provisioning target &quot;#VAR1#&quot; could not be synchronized and need attention. Details: #VAR3#</string>
+  <string name="PLG_PROVISIONING_ATTRIBUTES">Attributes</string>
   <string name="PLG_PROVISIONING_ATTR_ADDRESS">Address</string>
   <string name="PLG_PROVISIONING_ATTR_BIOGRAPHY">About</string>
   <string name="PLG_PROVISIONING_ATTR_HEADLINE">Headline</string>
@@ -19,7 +20,6 @@
   <string name="PLG_PROVISIONING_ATTR_ROLE">Role</string>
   <string name="PLG_PROVISIONING_ATTR_TWITTER">X (Twitter)</string>
   <string name="PLG_PROVISIONING_ATTR_WEBSITE">Website</string>
-  <string name="PLG_PROVISIONING_ATTRIBUTES">Attributes</string>
   <string name="PLG_PROVISIONING_AUTH_BASIC">HTTP Basic (user name and password)</string>
   <string name="PLG_PROVISIONING_AUTH_BEARER">Bearer token</string>
   <string name="PLG_PROVISIONING_AUTH_OAUTH">OAuth 2.0 client credentials</string>
@@ -38,16 +38,19 @@
   <string name="PLG_PROVISIONING_CUSTOM_ATTRIBUTE_DESC">Further attributes of the target system, for example urn:ietf:params:scim:schemas:extension:enterprise:2.0:User:costCenter.</string>
   <string name="PLG_PROVISIONING_CUSTOM_ATTRIBUTE_SOURCE">Field for additional attribute #VAR1#</string>
   <string name="PLG_PROVISIONING_DEPROVISION">Deprovision</string>
-  <string name="PLG_PROVISIONING_DEPROVISION_CONFIRM">Deprovision the target &quot;#VAR1#&quot;? All groups and accounts that Admidio created on the target system are deleted there, then the target is removed in Admidio. This cannot be undone.</string>
-  <string name="PLG_PROVISIONING_DEPROVISION_STARTED">Deprovisioning has started. The target is removed as soon as its groups and accounts are deleted.</string>
   <string name="PLG_PROVISIONING_DEPROVISIONED">The target was deprovisioned and removed.</string>
   <string name="PLG_PROVISIONING_DEPROVISIONING_LOCKED">The target is being deprovisioned and can no longer be changed.</string>
+  <string name="PLG_PROVISIONING_DEPROVISION_CONFIRM">Deprovision the target &quot;#VAR1#&quot;? All groups and accounts that Admidio created on the target system are deleted there, then the target is removed in Admidio. This cannot be undone.</string>
+  <string name="PLG_PROVISIONING_DEPROVISION_STARTED">Deprovisioning has started. The target is removed as soon as its groups and accounts are deleted.</string>
   <string name="PLG_PROVISIONING_DESCRIPTION">Provisions Admidio users and roles as accounts and groups to external systems, for example via SCIM 2.0.</string>
   <string name="PLG_PROVISIONING_DISCONNECT">Disconnect</string>
   <string name="PLG_PROVISIONING_DISCONNECT_CONFIRM">Disconnect the target &quot;#VAR1#&quot;? Its configuration is deleted in Admidio. The accounts and groups on the target system remain unchanged.</string>
   <string name="PLG_PROVISIONING_ENABLED_DESC">Only enabled targets are synchronized.</string>
   <string name="PLG_PROVISIONING_ERROR">Error</string>
   <string name="PLG_PROVISIONING_GROUP">Group</string>
+  <string name="PLG_PROVISIONING_GROUPS">Groups</string>
+  <string name="PLG_PROVISIONING_GROUPS_AND_SCHEDULE">Groups and verification</string>
+  <string name="PLG_PROVISIONING_GROUPS_OF">Groups of #VAR1#</string>
   <string name="PLG_PROVISIONING_GROUP_CATCHALL">One group for every other role</string>
   <string name="PLG_PROVISIONING_GROUP_CATCHALL_DESC">Every role of the organization that no group maps explicitly becomes a group with the role name and the members of the role (without leaders), like the catch-all option of the SSO role mapping. A target linked to an SSO client follows the setting of the client.</string>
   <string name="PLG_PROVISIONING_GROUP_LEADER_ROLES">Leaders of these roles</string>
@@ -63,9 +66,6 @@
   <string name="PLG_PROVISIONING_GROUP_STATE_DELETE">Is being deleted</string>
   <string name="PLG_PROVISIONING_GROUP_STATE_NEW">Not yet created</string>
   <string name="PLG_PROVISIONING_GROUP_STATE_SYNCED">Created</string>
-  <string name="PLG_PROVISIONING_GROUPS">Groups</string>
-  <string name="PLG_PROVISIONING_GROUPS_AND_SCHEDULE">Groups and verification</string>
-  <string name="PLG_PROVISIONING_GROUPS_OF">Groups of #VAR1#</string>
   <string name="PLG_PROVISIONING_INTRO">Admidio can push users, groups and role memberships to other systems, so that accounts are created and kept up to date, permissions are revoked and mailing lists stay current. Supported are the SCIM 2 standard, the Nextcloud OCS Provisioning API and the Mailman 3 REST API. Every change in Admidio is passed on automatically to all configured targets.</string>
   <string name="PLG_PROVISIONING_LAST_CLI_RUN">Last cron run</string>
   <string name="PLG_PROVISIONING_LAST_RECONCILIATION">Last reconciliation</string>
@@ -90,13 +90,13 @@
   <string name="PLG_PROVISIONING_NEXTCLOUD_BASE_URL">Nextcloud URL</string>
   <string name="PLG_PROVISIONING_NEXTCLOUD_BASE_URL_DESC">The address of the Nextcloud server, for example https://cloud.example.org. New users receive a mail from Nextcloud to set their password, so they need an email address.</string>
   <string name="PLG_PROVISIONING_NEXTCLOUD_PASSWORD_CONFIRMATION">Since Nextcloud 35, an app password is no longer sufficient for changes. Nextcloud expects a confirmation with the real password by default. Allow the IP of the Admidio server in allowed_no_password_confirmation_ranges in Nextcloud's config.php.</string>
+  <string name="PLG_PROVISIONING_NOTIFY_ADMINS">Notify administrators about problems</string>
+  <string name="PLG_PROVISIONING_NOTIFY_ADMINS_DESC">Sends the administrators of the organization at most one email per target and day if accounts or groups need attention.</string>
   <string name="PLG_PROVISIONING_NO_ATTENTION">Nothing needs attention.</string>
   <string name="PLG_PROVISIONING_NO_CRON">(no cron run within the last 25 hours)</string>
   <string name="PLG_PROVISIONING_NO_CRON_WARNING">No cron run has been seen within the last 25 hours. Without cron, membership start and end dates only take effect when somebody opens Admidio. Run &quot;#VAR1#&quot; hourly.</string>
   <string name="PLG_PROVISIONING_NO_GROUPS">This target has no groups.</string>
   <string name="PLG_PROVISIONING_NO_TARGETS">No targets are configured yet.</string>
-  <string name="PLG_PROVISIONING_NOTIFY_ADMINS">Notify administrators about problems</string>
-  <string name="PLG_PROVISIONING_NOTIFY_ADMINS_DESC">Sends the administrators of the organization at most one email per target and day if accounts or groups need attention.</string>
   <string name="PLG_PROVISIONING_OAUTH_AUTH_METHOD">OAuth client authentication</string>
   <string name="PLG_PROVISIONING_OAUTH_CLIENT_ID">OAuth client ID</string>
   <string name="PLG_PROVISIONING_OAUTH_CLIENT_SECRET">OAuth client secret</string>
@@ -154,9 +154,9 @@
   <string name="PLG_PROVISIONING_TARGETS">Provisioning targets</string>
   <string name="PLG_PROVISIONING_TEST_CONNECTION">Test connection</string>
   <string name="PLG_PROVISIONING_TEST_SUCCESS">The connection works.</string>
+  <string name="PLG_PROVISIONING_USERS">Users</string>
   <string name="PLG_PROVISIONING_USER_ROLES">Only members of these roles</string>
   <string name="PLG_PROVISIONING_USER_ROLES_DESC">Without a selection, every member of the organization is provisioned. Members of the target's groups are always provisioned.</string>
-  <string name="PLG_PROVISIONING_USERS">Users</string>
   <string name="PLG_PROVISIONING_VERIFY_DAILY">Daily</string>
   <string name="PLG_PROVISIONING_VERIFY_DAYS">Every #VAR1# days</string>
   <string name="PLG_PROVISIONING_VERIFY_HOURLY">Hourly</string>
