@@ -132,6 +132,7 @@
   <string name="PLG_PROVISIONING_SCIM_USE_PUT">Send complete resources (PUT)</string>
   <string name="PLG_PROVISIONING_SCIM_USE_PUT_DESC">For target systems that do not support PATCH correctly. Changes are then sent as complete accounts and groups.</string>
   <string name="PLG_PROVISIONING_SECRET_STORED">A value is stored. Leave the field empty to keep it.</string>
+  <string name="PLG_PROVISIONING_SKIPPED_SUBSCRIBERS">Users without email address</string>
   <string name="PLG_PROVISIONING_SKIPPED_USERS">Users without account name</string>
   <string name="PLG_PROVISIONING_SOURCE_ID">User ID</string>
   <string name="PLG_PROVISIONING_SOURCE_UUID">User UUID</string>
@@ -146,6 +147,7 @@
   <string name="PLG_PROVISIONING_STATE_PARTIAL">Partly failed</string>
   <string name="PLG_PROVISIONING_STATE_PAUSED">Paused</string>
   <string name="PLG_PROVISIONING_STATUS">Status</string>
+  <string name="PLG_PROVISIONING_SUBSCRIBERS">Subscribers</string>
   <string name="PLG_PROVISIONING_SYNC_NOW">Synchronize now</string>
   <string name="PLG_PROVISIONING_SYNC_PROGRESS">#VAR1# processed, #VAR2# failed, #VAR3# still due.</string>
   <string name="PLG_PROVISIONING_TARGET">Target</string>

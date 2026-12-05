@@ -399,10 +399,23 @@ class TargetPresenter extends ProvisioningPresenter
         $counts = $queue->counts($target->getId());
         $paused = $status->isPaused($target->getId());
 
+        // what the last connection test reported; the yes and no of the connectors are translated
         $capabilities = json_decode((string) ($state['pvs_capabilities'] ?? ''), true);
         $capabilityText = array();
         foreach (is_array($capabilities) ? $capabilities : array() as $name => $value) {
+            $value = match ((string) $value) {
+                'yes' => $gL10n->get('SYS_YES'),
+                'no' => $gL10n->get('SYS_NO'),
+                default => (string) $value
+            };
             $capabilityText[] = SecurityUtils::encodeHTML($name . ': ' . $value);
+        }
+
+        // a mailing list has subscribers, not accounts
+        try {
+            $hasAccounts = (bool) (Connectors::forTarget($target)->getCapabilities()['accounts'] ?? true);
+        } catch (Throwable) {
+            $hasAccounts = true;
         }
 
         $linkedClient = '';
@@ -423,8 +436,10 @@ class TargetPresenter extends ProvisioningPresenter
                 Language::translateIfTranslationStrId((string) ($state['pvs_message'] ?? ''))
             ),
             $gL10n->get('PLG_PROVISIONING_SSO_LINK') => $linkedClient,
-            $gL10n->get('PLG_PROVISIONING_ACCOUNTS') => (string) self::countRows(ProvisioningTables::accounts(), 'pva_pvt_id', $target->getId()),
-            $gL10n->get('PLG_PROVISIONING_SKIPPED_USERS') => (string) (int) ($state['pvs_skipped_users'] ?? 0),
+            $gL10n->get($hasAccounts ? 'PLG_PROVISIONING_ACCOUNTS' : 'PLG_PROVISIONING_SUBSCRIBERS')
+                => (string) self::countRows(ProvisioningTables::accounts(), 'pva_pvt_id', $target->getId()),
+            $gL10n->get($hasAccounts ? 'PLG_PROVISIONING_SKIPPED_USERS' : 'PLG_PROVISIONING_SKIPPED_SUBSCRIBERS')
+                => (string) (int) ($state['pvs_skipped_users'] ?? 0),
             $gL10n->get('PLG_PROVISIONING_GROUPS') => (string) self::countRows(ProvisioningTables::groups(), 'pvg_pvt_id', $target->getId()),
             $gL10n->get('PLG_PROVISIONING_QUEUE') => (string) $counts[Queue::STATE_PENDING],
             $gL10n->get('PLG_PROVISIONING_ATTENTION') => (string) $counts[Queue::STATE_ATTENTION],
@@ -433,9 +448,12 @@ class TargetPresenter extends ProvisioningPresenter
             $gL10n->get('PLG_PROVISIONING_LAST_VERIFICATION') => self::formatTimestamp($state['pvs_last_verify'] ?? null),
             $gL10n->get('PLG_PROVISIONING_LAST_CLI_RUN') => self::formatTimestamp($state['pvs_last_cli_run'] ?? null)
                 . (self::cronSeen((string) ($state['pvs_last_cli_run'] ?? '')) ? ''
-                    : ' <span class="text-warning">' . $gL10n->get('PLG_PROVISIONING_NO_CRON') . '</span>'),
-            $gL10n->get('PLG_PROVISIONING_CAPABILITIES') => $capabilityText === array() ? '-' : implode('<br>', $capabilityText)
+                    : ' <span class="text-warning">' . $gL10n->get('PLG_PROVISIONING_NO_CRON') . '</span>')
         );
+        // filled by "Test connection"; until then there is nothing to show
+        if ($capabilityText !== array()) {
+            $properties[$gL10n->get('PLG_PROVISIONING_CAPABILITIES')] = implode('<br>', $capabilityText);
+        }
 
         $attention = array();
         foreach ($queue->attentionItems($target->getId()) as $item) {
