@@ -84,6 +84,7 @@ attention, and offers *Synchronize now*, *Verify now*, *Test connection* and *Re
   ```
 
   Alternatively, use the password of the account instead of an app password (not recommended).
+  *Test connection* checks this with a request that changes nothing and reports a missing exception.
 * **Mailman 3**: the account name defaults to the email address, so users without one are not
   subscribed. A group name is the address of the list, or its local part together with the mail
   domain of the target. Lists are created and deleted only if the target allows it; otherwise a

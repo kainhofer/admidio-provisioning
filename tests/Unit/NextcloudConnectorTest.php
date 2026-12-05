@@ -194,6 +194,37 @@ final class NextcloudConnectorTest extends AdmidioTestCase
         }
     }
 
+    /**
+     * Finding 157: the test writes something that changes nothing, so a Nextcloud that refuses
+     * writes with an app password fails the test and not only the first synchronization.
+     */
+    public function testTheConnectionTestDetectsThatWritesNeedAPasswordConfirmation(): void
+    {
+        $this->respond(200, 200, array('users' => array()));
+        $this->respond(200, 200, array('version' => array('string' => '35.0.0')));
+        $this->respond(403, 403, null, 'Password confirmation is required');
+
+        try {
+            $this->connector()->test();
+            $this->fail('No error was raised.');
+        } catch (ConnectorError $error) {
+            $this->assertSame('PLG_PROVISIONING_NEXTCLOUD_PASSWORD_CONFIRMATION', $error->getMessage());
+        }
+        $this->assertSame('POST', $this->requests[2]['method']);
+        $this->assertSame(array('groupid' => 'admin'), $this->requests[2]['body']);
+    }
+
+    public function testTheConnectionTestReportsWriteAccess(): void
+    {
+        $this->respond(200, 200, array('users' => array()));
+        $this->respond(200, 200, array('version' => array('string' => '35.0.0')));
+        $this->respond(400, 102, null, 'group exists');
+
+        $details = $this->connector()->test();
+
+        $this->assertSame('yes', $details['write access']);
+    }
+
     public function testVerificationComparesTheEnabledState(): void
     {
         $this->respond(200, 200, array('id' => 'jdoe', 'enabled' => false));

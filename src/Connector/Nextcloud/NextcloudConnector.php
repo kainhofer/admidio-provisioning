@@ -109,6 +109,12 @@ class NextcloudConnector extends Connector
         );
     }
 
+    /**
+     * Test reading, and writing with a request that changes nothing: creating the group "admin",
+     * which every Nextcloud has. Since Nextcloud 35 an app password may read but not write unless
+     * Admidio's address is in allowed_no_password_confirmation_ranges; that is reported here rather
+     * than by the first synchronization.
+     */
     public function test(): array
     {
         $response = $this->request('GET', 'users', array(), array('limit' => '1'));
@@ -116,7 +122,24 @@ class NextcloudConnector extends Connector
 
         $capabilities = $this->request('GET', 'capabilities');
         $version = (string) ($capabilities['data']['version']['string'] ?? '');
-        return array('Nextcloud' => $version === '' ? '?' : $version, 'provisioning API' => 'OK');
+
+        try {
+            // answered with "exists already" (102) where writing is allowed
+            $write = $this->request('POST', 'groups', array('groupid' => 'admin'));
+            $writeAccess = $write['code'] === 102 ? 'yes' : 'not verified';
+        } catch (ConnectorError $error) {
+            if ($error->getMessage() === 'PLG_PROVISIONING_NEXTCLOUD_PASSWORD_CONFIRMATION') {
+                throw $error;
+            }
+            // for example an account that may not create groups: then the first run will tell
+            $writeAccess = 'not verified';
+        }
+
+        return array(
+            'Nextcloud' => $version === '' ? '?' : $version,
+            'provisioning API' => 'OK',
+            'write access' => $writeAccess
+        );
     }
 
     public function findAccount(Account $account): ?string
